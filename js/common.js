@@ -1,58 +1,66 @@
-document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-dialog]");
-    if (trigger) {
-        openDialog(trigger);
-        return;
-    }
-
-    const closeButton = event.target.closest("[data-close]");
-    if (closeButton) {
-        closeButton.closest("dialog").close();
-    }
+const rubles = new Intl.NumberFormat("ru-RU", {
+    style: "currency", currency: "RUB", minimumFractionDigits: 0, maximumFractionDigits: 2
 });
+const dates = new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyle: "short" });
+const collator = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
 
-document.addEventListener("submit", (event) => {
-    const form = event.target.closest("[data-demo-form]");
-    if (!form) {
-        return;
-    }
+export const statusLabels = {
+    ACTIVE: "Активно", DELETED: "Удалено", COMPLETED: "Завершено", IN_PROGRESS: "В процессе"
+};
+export const movementLabels = { INCOMING: "Поступление", OUTGOING: "Выбытие" };
 
-    event.preventDefault();
-    form.closest("dialog").close();
+export function escapeHtml(value) {
+    return String(value ?? "—").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+}
 
-    const feedback = document.querySelector("[data-feedback]");
-    feedback.textContent = "Демонстрационное действие завершено. Данные не изменены.";
-    feedback.hidden = false;
-});
+export function formatMoney(value) {
+    return value == null || !Number.isFinite(Number(value)) ? "—" : rubles.format(Number(value));
+}
 
-function openDialog(trigger) {
-    const dialog = document.getElementById(trigger.dataset.dialog);
-    dialog.querySelector("[data-dialog-title]").textContent = trigger.dataset.title;
+export function formatDate(value) {
+    const date = new Date(value ?? "");
+    return Number.isNaN(date.getTime()) ? "—" : dates.format(date);
+}
 
-    const form = dialog.querySelector("form");
-    if (form) {
-        form.reset();
-        form.querySelector("[type=submit]").textContent = trigger.dataset.submit;
+export function compareValues(left, right) {
+    return collator.compare(left ?? "", right ?? "");
+}
 
-        for (const field of form.querySelectorAll("[data-create-only]")) {
-            field.hidden = Boolean(trigger.dataset.record);
-            field.querySelector("select").disabled = field.hidden;
-        }
+export function personName(person) {
+    return [person.lastName, person.firstName].filter(Boolean).join(" ");
+}
 
-        const record = JSON.parse(trigger.dataset.record || "{}");
-        for (const [name, value] of Object.entries(record)) {
-            form.elements.namedItem(name).value = value;
-        }
-    }
+export function recordName(section, record) {
+    return section === "responsible-persons" ? personName(record) : record.name;
+}
 
-    if (trigger.dataset.prompt) {
-        dialog.querySelector("[data-dialog-prompt]").textContent = trigger.dataset.prompt;
-    }
-    if (trigger.dataset.template) {
-        const template = document.getElementById(trigger.dataset.template);
-        dialog.querySelector("[data-dialog-content]").replaceChildren(template.content.cloneNode(true));
-    }
+export function referenceName(lists, section, id) {
+    if (id == null) return "—";
+    const item = lists[section]?.get(String(id));
+    return (item && recordName(section, item)) || "ID " + id;
+}
 
-    dialog.showModal();
-    dialog.querySelector("[data-initial-focus]")?.focus();
+export function badge(value, labels = statusLabels) {
+    return value == null ? "—" : '<span class="status" data-status="' + escapeHtml(value) + '">' +
+        escapeHtml(labels[value] ?? value) + "</span>";
+}
+
+export function showFeedback(element, message = "", type = "info") {
+    element.textContent = message;
+    element.dataset.type = type;
+    element.hidden = !message;
+}
+
+export function stateRow(columnCount, message) {
+    return '<tr><td class="empty-state" colspan="' + columnCount + '">' + escapeHtml(message) + "</td></tr>";
+}
+
+export function showTable(columns, rows, label) {
+    const headings = columns.map((heading) => '<th scope="col">' + escapeHtml(heading) + "</th>").join("");
+    const body = rows.map((row) => "<tr>" + row.map((cell) => "<td>" + cell + "</td>").join("") + "</tr>").join("");
+    return '<div class="table-responsive table-frame" role="region" tabindex="0" aria-label="' + escapeHtml(label) +
+        '"><table class="table"><thead><tr>' + headings + "</tr></thead><tbody>" +
+        (body || stateRow(columns.length, "Записей пока нет.")) + "</tbody></table></div>";
 }

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/styles.css">
-    <script defer src="js/common.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
 </head>
 <body>
 <a href="#main" class="visually-hidden-focusable">К содержимому</a>
@@ -31,29 +31,29 @@
                 <i class="bi bi-moon-stars" aria-hidden="true"></i>
                 <span class="theme-label">Тёмная тема</span>
             </button>
-            <p class="demo-note"><i class="bi bi-circle-fill" aria-hidden="true"></i>Демонстрационные данные</p>
         </div>
     </aside>
     <main class="page" id="main">
         <header class="page-header">
             <h1>Обзор учёта</h1>
+            <button type="button" class="btn btn-outline-dark" data-action="refresh"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Обновить</span></button>
         </header>
         <p class="feedback" role="status" data-feedback hidden></p>
         <section class="hero" aria-label="Общая стоимость">
         <p class="hero-label">Общая стоимость имущества</p>
-        <p class="hero-total">146 000 ₽</p>
+        <p class="hero-total" data-metric="cost">—</p>
         <p class="hero-note">По всем позициям, включая списанные</p>
         <i class="bi bi-box-seam hero-icon" aria-hidden="true"></i>
     </section>
         <section class="summary" aria-label="Сводка">
             <dl class="summary-item">
-                <dt>Активные склады</dt><dd>2<span class="summary-icon"><i class="bi bi-building" aria-hidden="true"></i></span></dd>
+                <dt>Активные склады</dt><dd><span data-metric="warehouses">—</span><span class="summary-icon"><i class="bi bi-building" aria-hidden="true"></i></span></dd>
             </dl>
             <dl class="summary-item">
-                <dt>Материальные ценности</dt><dd>5<span class="summary-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span></dd>
+                <dt>Материальные ценности</dt><dd><span data-metric="values">—</span><span class="summary-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span></dd>
             </dl>
             <dl class="summary-item">
-                <dt>Ответственные лица</dt><dd>3<span class="summary-icon"><i class="bi bi-people" aria-hidden="true"></i></span></dd>
+                <dt>Ответственные лица</dt><dd><span data-metric="people">—</span><span class="summary-icon"><i class="bi bi-people" aria-hidden="true"></i></span></dd>
             </dl>
         </section>
     <div class="dashboard-grid">
@@ -62,23 +62,18 @@
     <div class="table-responsive table-frame" role="region" aria-label="Последние операции" tabindex="0">
     <table class="table">
         <thead><tr><th scope="col">Дата</th><th scope="col">Операция</th><th scope="col">Ценность</th><th scope="col">Склад / получатель</th><th scope="col">Статус</th></tr></thead>
-        <tbody>
-            <tr><td><time datetime="2026-11-27T09:15">27.11.2026 09:15</time></td><td>Передача</td><td>Офисное кресло</td><td>Смирнов Илья</td><td>—</td></tr>
-            <tr><td><time datetime="2026-11-26T14:30">26.11.2026 14:30</time></td><td>Выбытие</td><td>Монитор</td><td>Основной склад</td><td><span class="status" data-status="IN_PROGRESS">В процессе</span></td></tr>
-            <tr><td><time datetime="2026-11-25T11:20">25.11.2026 11:20</time></td><td>Поступление</td><td>Проектор</td><td>Учебный склад</td><td><span class="status" data-status="COMPLETED">Завершено</span></td></tr>
-            <tr><td><time datetime="2026-11-24T10:00">24.11.2026 10:00</time></td><td>Поступление</td><td>Ноутбук</td><td>Основной склад</td><td><span class="status" data-status="COMPLETED">Завершено</span></td></tr>
-        </tbody>
+        <tbody id="recent-operations"><tr><td colspan="5" class="empty-state">Загружаем данные…</td></tr></tbody>
     </table>
 </div>
 </section>
         <aside class="chart-card" aria-labelledby="chart-title">
             <h2 id="chart-title">Ценности по статусу</h2>
-            <div class="inventory-ring" role="img" aria-label="80 процентов ценностей на учёте">
-                <span aria-hidden="true">80%</span>
+            <div class="inventory-ring" role="img" aria-label="Доля ценностей на учёте недоступна">
+                <span aria-hidden="true" data-metric="active-share">—</span>
             </div>
             <ul class="chart-legend">
-                <li><span class="chart-dot" aria-hidden="true"></span> На учёте <strong>4</strong></li>
-                <li><span class="chart-dot archived" aria-hidden="true"></span> Списано <strong>1</strong></li>
+                <li><span class="chart-dot" aria-hidden="true"></span> На учёте <strong data-metric="active">—</strong></li>
+                <li><span class="chart-dot archived" aria-hidden="true"></span> Списано <strong data-metric="archived">—</strong></li>
             </ul>
         </aside>
     </div>
