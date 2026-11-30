@@ -1,6 +1,7 @@
 FROM nginx:stable-alpine
 
 ENV PORT=80
+ENV BACKEND_ADDRESS=practisssu.railway.internal:8080
 
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 
