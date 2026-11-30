@@ -22,11 +22,6 @@ server {
     gzip_min_length 1024;
     gzip_types text/css application/javascript application/json;
 
-    location /api/v1/ {
-        proxy_pass http://inventory_backend;
-    }
-
-    # Старые вкладки могут обращаться к API без версии в пути.
     location /api/ {
         proxy_pass http://inventory_backend/api/v1/;
     }
