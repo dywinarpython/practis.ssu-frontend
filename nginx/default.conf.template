@@ -26,6 +26,16 @@ server {
         proxy_pass http://inventory_backend;
     }
 
+    # Старые вкладки могут обращаться к API без версии в пути.
+    location /api/ {
+        proxy_pass http://inventory_backend/api/v1/;
+    }
+
+    location = /js/config.js {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
     location /swagger-ui/ {
         proxy_pass http://inventory_backend;
     }
