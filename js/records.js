@@ -29,7 +29,7 @@ const lists = {};
 let records = [];
 let page = 1;
 let loaded = false;
-let loading = false;
+let loading;
 let saving = false;
 let currentView;
 
@@ -119,29 +119,37 @@ function renderRows() {
     next.disabled = page >= totalPages;
 }
 
-async function loadPage() {
-    if (loading) return "";
-    loading = true;
+function loadPage(includeReferences = true) {
+    if (!loading) loading = fetchPage(includeReferences).finally(() => { loading = null; });
+    return loading;
+}
+
+async function fetchPage(includeReferences) {
     table.setAttribute("aria-busy", "true");
     refreshButton.disabled = true;
     addButton.disabled = true;
     if (!loaded) tableBody.innerHTML = stateRow(settings.columns.length + 1, "Загружаем данные…");
 
-    const names = [section, ...settings.relations];
-    const results = await Promise.allSettled(names.map((name) => getList("/" + name)));
-    results.forEach((result, index) => {
-        if (result.status === "fulfilled") {
-            lists[names[index]] = new Map(result.value.map((record) => [String(record.id), record]));
+    // Основной список показываем сразу, названия из справочников добавляем по мере загрузки.
+    const references = includeReferences ? settings.relations : section === "transfers" ? ["material-values"] : [];
+    const names = [section, ...references];
+    const results = await Promise.allSettled(names.map(async (name) => {
+        const rows = await getList("/" + name);
+        lists[name] = new Map(rows.map((record) => [String(record.id), record]));
+        if (name === section) {
+            records = rows;
+            loaded = true;
+            table.removeAttribute("aria-busy");
         }
-    });
+        if (loaded) {
+            updateFilters();
+            renderRows();
+        }
+        addButton.disabled = !loaded || settings.relations.some((name) => !lists[name]);
+    }));
 
     let error = "";
-    if (results[0].status === "fulfilled") {
-        records = results[0].value;
-        loaded = true;
-        updateFilters();
-        renderRows();
-    } else {
+    if (results[0].status === "rejected") {
         error = results[0].reason.message;
         if (!loaded) tableBody.innerHTML = stateRow(settings.columns.length + 1, "Не удалось загрузить список.");
     }
@@ -152,7 +160,6 @@ async function loadPage() {
     addButton.disabled = !loaded || settings.relations.some((name) => !lists[name]);
     refreshButton.disabled = false;
     table.removeAttribute("aria-busy");
-    loading = false;
     return error;
 }
 
@@ -250,6 +257,7 @@ function prepareForm(record) {
         }
     }
 
+    if (section === "transfers") updateTransferRecipients();
     if (saveMode) saveMode.closest(".save-mode").hidden = !record;
     const submit = editForm.querySelector("[type=submit]");
     submit.textContent = record ? "Сохранить" : settings.editTitle ? "Добавить" : "Создать";
@@ -358,6 +366,11 @@ async function saveRecord(event) {
         resetFieldErrors(form);
         const method = view.action === "remove" ? "DELETE" : view.action === "add" ? "POST" : saveMode.value;
         const values = method === "DELETE" ? undefined : formValues(form);
+        if (section === "transfers" && values.fromResponsiblePersonId === values.toResponsiblePersonId) {
+            const error = new Error("Выберите другого получателя.");
+            error.fieldErrors = [{ field: "toResponsiblePersonId", message: "Получатель совпадает с отправителем." }];
+            throw error;
+        }
         const body = method === "PATCH" ? changedFields(values, view.original) : values;
         saving = true;
         submit.disabled = true;
@@ -368,7 +381,8 @@ async function saveRecord(event) {
 
         view.dialog.close();
         showFeedback(pageMessage, "Изменения сохранены.", "success");
-        const refreshError = await loadPage();
+        if (loading) await loading;
+        const refreshError = await loadPage(false);
         if (refreshError) showFeedback(pageMessage, "Изменения сохранены. " + refreshError, "error");
     } catch (error) {
         showFormError(form, error);
@@ -388,19 +402,30 @@ addButton.addEventListener("click", () => openEdit());
 editForm.addEventListener("submit", saveRecord);
 if (confirmDialog) confirmDialog.querySelector("form").addEventListener("submit", saveRecord);
 
+function updateTransferRecipients() {
+    const sender = editForm.elements.fromResponsiblePersonId.value;
+    const recipient = editForm.elements.toResponsiblePersonId;
+    if (sender && recipient.value === sender) recipient.value = "";
+    for (const option of recipient.options) {
+        option.disabled = Boolean(sender) && option.value === sender;
+    }
+}
+
 if (section === "transfers") {
+    editForm.elements.fromResponsiblePersonId.addEventListener("change", updateTransferRecipients);
     editForm.elements.materialValueId.addEventListener("change", () => {
         const value = lists["material-values"]?.get(editForm.elements.materialValueId.value);
         const sender = editForm.elements.fromResponsiblePersonId;
         sender.value = value?.responsiblePersonId == null ? "" : String(value.responsiblePersonId);
         if (sender.selectedIndex < 0) sender.selectedIndex = 0;
+        updateTransferRecipients();
     });
 }
 
 table.addEventListener("click", (event) => {
     const button = event.target.closest("[data-id]");
     const record = button && lists[section]?.get(button.dataset.id);
-    if (!record || saving || loading) return;
+    if (!record || saving) return;
     if (button.dataset.action === "edit") openEdit(record);
     else if (button.dataset.action === "remove") confirmRemove(record);
     else openRecord(button.dataset.action, record);

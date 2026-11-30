@@ -57,12 +57,12 @@ async function loadDashboard() {
     refresh.disabled = true;
     operations.setAttribute("aria-busy", "true");
     showFeedback(message, "Загружаем сводку…");
-    const results = await Promise.allSettled(endpoints.map((name) => getList("/" + name)));
     const data = {};
-    results.forEach((result, index) => {
-        if (result.status === "fulfilled") data[endpoints[index]] = result.value;
-    });
-    showMetrics(data);
+    const results = await Promise.allSettled(endpoints.map(async (name) => {
+        data[name] = await getList("/" + name);
+        if (name !== "movements" && name !== "transfers") showMetrics(data);
+        if (data.movements || data.transfers) showOperations(data);
+    }));
     showOperations(data);
     const errors = results.filter((result) => result.status === "rejected");
     showFeedback(message, errors.length
