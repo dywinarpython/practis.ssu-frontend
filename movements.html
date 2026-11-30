@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Перемещения — Учёт материальных ценностей</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/common.js"></script>
+</head>
+<body>
+<a href="#main" class="visually-hidden-focusable">К содержимому</a>
+<div class="layout">
+    <aside class="sidebar">
+        <p class="brand"><i class="bi bi-boxes" aria-hidden="true"></i><span>Учёт ценностей</span></p>
+        <nav class="nav" aria-label="Разделы приложения">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i><span>Главная</span></a>
+            <a class="nav-link" href="warehouses.html"><i class="bi bi-building" aria-hidden="true"></i><span>Склады</span></a>
+            <a class="nav-link" href="material-values.html"><i class="bi bi-box-seam" aria-hidden="true"></i><span>Материальные ценности</span></a>
+            <a class="nav-link" href="responsible-persons.html"><i class="bi bi-people" aria-hidden="true"></i><span>Ответственные лица</span></a>
+            <a class="nav-link" href="movements.html" aria-current="page"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>Перемещения</span></a>
+            <a class="nav-link" href="transfers.html"><i class="bi bi-person-down" aria-hidden="true"></i><span>Передачи</span></a>
+        </nav>
+    </aside>
+    <main class="page" id="main">
+        <header class="page-header">
+            <h1>Перемещения</h1>
+            <button type="button" class="btn btn-dark" data-dialog="edit-dialog" data-title="Создать перемещение" data-submit="Создать"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Создать перемещение</span></button>
+        </header>
+        <p class="demo-note">Демонстрационные данные</p>
+        <p class="feedback" role="status" data-feedback hidden></p>
+<div class="table-responsive table-frame" role="region" aria-label="История перемещений" tabindex="0">
+    <table class="table">
+        <thead><tr><th scope="col">Материальная ценность</th><th scope="col">Склад</th><th scope="col">Тип операции</th><th scope="col">Дата</th><th scope="col">Статус</th></tr></thead>
+        <tbody>
+            <tr><td>Монитор</td><td>Основной склад</td><td>Выбытие</td><td><time datetime="2026-11-26T14:30">26.11.2026 14:30</time></td><td><span class="status" data-status="IN_PROGRESS">В процессе</span></td></tr>
+            <tr><td>Проектор</td><td>Учебный склад</td><td>Поступление</td><td><time datetime="2026-11-25T11:20">25.11.2026 11:20</time></td><td><span class="status" data-status="COMPLETED">Завершено</span></td></tr>
+            <tr><td>Ноутбук</td><td>Основной склад</td><td>Поступление</td><td><time datetime="2026-11-24T10:00">24.11.2026 10:00</time></td><td><span class="status" data-status="COMPLETED">Завершено</span></td></tr>
+        </tbody>
+    </table>
+</div>
+    </main>
+</div>
+<dialog id="edit-dialog" aria-labelledby="edit-dialog-title">
+    <header class="dialog-header">
+        <h2 id="edit-dialog-title" data-dialog-title></h2>
+        <button type="button" class="btn btn-outline-dark btn-sm" aria-label="Закрыть окно" data-close><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
+    <form method="dialog" data-demo-form>
+        <div class="dialog-body">
+            <div>
+                <label for="field-materialValueId" class="form-label">Материальная ценность</label>
+                <select class="form-select" id="field-materialValueId" name="materialValueId" required data-initial-focus>
+                        <option value="">Выберите ценность</option>
+                        <option value="101">Ноутбук (ID 101)</option>
+                        <option value="102">Проектор (ID 102)</option>
+                        <option value="103">Монитор (ID 103)</option>
+                        <option value="104">Офисное кресло (ID 104)</option>
+                    </select>
+            </div>
+            <div>
+                <label for="field-warehouseId" class="form-label">Склад</label>
+                <select class="form-select" id="field-warehouseId" name="warehouseId" required>
+                        <option value="">Выберите склад</option>
+                        <option value="1">Основной склад</option>
+                        <option value="2">Учебный склад</option>
+                    </select>
+            </div>
+            <div>
+                <label for="field-movementType" class="form-label">Тип операции</label>
+                <select class="form-select" id="field-movementType" name="movementType" required>
+                        <option value="">Выберите тип</option>
+                        <option value="INCOMING">Поступление</option>
+                        <option value="OUTGOING">Выбытие</option>
+                    </select>
+            </div>
+            <div>
+                <label for="field-date" class="form-label">Дата и время</label>
+                <input class="form-control" type="datetime-local" id="field-date" name="date" required step="1">
+            </div>
+            <div>
+                <label for="field-status" class="form-label">Статус</label>
+                <select class="form-select" id="field-status" name="status" required>
+                        <option value="">Выберите статус</option>
+                        <option value="COMPLETED">Завершено</option>
+                        <option value="IN_PROGRESS">В процессе</option>
+                    </select>
+            </div>
+
+        </div>
+        <footer class="dialog-footer">
+            <button type="button" class="btn btn-outline-dark" data-close>Отмена</button>
+            <button type="submit" class="btn btn-dark">Сохранить</button>
+        </footer>
+    </form>
+</dialog>
+</body>
+</html>

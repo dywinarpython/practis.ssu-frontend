@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ответственные лица — Учёт материальных ценностей</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/common.js"></script>
+</head>
+<body>
+<a href="#main" class="visually-hidden-focusable">К содержимому</a>
+<div class="layout">
+    <aside class="sidebar">
+        <p class="brand"><i class="bi bi-boxes" aria-hidden="true"></i><span>Учёт ценностей</span></p>
+        <nav class="nav" aria-label="Разделы приложения">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i><span>Главная</span></a>
+            <a class="nav-link" href="warehouses.html"><i class="bi bi-building" aria-hidden="true"></i><span>Склады</span></a>
+            <a class="nav-link" href="material-values.html"><i class="bi bi-box-seam" aria-hidden="true"></i><span>Материальные ценности</span></a>
+            <a class="nav-link" href="responsible-persons.html" aria-current="page"><i class="bi bi-people" aria-hidden="true"></i><span>Ответственные лица</span></a>
+            <a class="nav-link" href="movements.html"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>Перемещения</span></a>
+            <a class="nav-link" href="transfers.html"><i class="bi bi-person-down" aria-hidden="true"></i><span>Передачи</span></a>
+        </nav>
+    </aside>
+    <main class="page" id="main">
+        <header class="page-header">
+            <h1>Ответственные лица</h1>
+            <button type="button" class="btn btn-dark" data-dialog="edit-dialog" data-title="Добавить ответственное лицо" data-submit="Добавить"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Добавить ответственное лицо</span></button>
+        </header>
+        <p class="demo-note">Демонстрационные данные</p>
+        <p class="feedback" role="status" data-feedback hidden></p>
+<div class="table-responsive table-frame" role="region" aria-label="Список ответственных лиц" tabindex="0">
+    <table class="table">
+        <thead><tr><th scope="col">ID</th><th scope="col">Имя</th><th scope="col">Фамилия</th><th scope="col">Должность</th><th scope="col">Телефон</th><th scope="col">Статус</th><th scope="col" class="actions">Действия</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Анна</td><td>Иванова</td><td>Кладовщик</td><td>+7 (000) 000-00-01</td><td><span class="status" data-status="ACTIVE">В учёте</span></td><td><div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="related-dialog" data-title="Ценности сотрудника «Иванова Анна»" data-template="person-1" aria-label="Ценности. Иванова Анна"><i class="bi bi-list-ul" aria-hidden="true"></i><span>Ценности</span></button><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="edit-dialog" data-title="Редактировать ответственное лицо" data-submit="Сохранить" data-record="{&quot;firstName&quot;:&quot;Анна&quot;,&quot;lastName&quot;:&quot;Иванова&quot;,&quot;position&quot;:&quot;Кладовщик&quot;,&quot;phone&quot;:&quot;+7 (000) 000-00-01&quot;}" aria-label="Редактировать. Иванова Анна"><i class="bi bi-pencil" aria-hidden="true"></i><span>Редактировать</span></button><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="confirm-dialog" data-title="Удаление ответственного лица" data-submit="Удалить" data-prompt="Удалить ответственное лицо «Иванова Анна»?" aria-label="Удалить. Иванова Анна"><i class="bi bi-trash" aria-hidden="true"></i><span>Удалить</span></button></div></td></tr>
+            <tr><td>2</td><td>Илья</td><td>Смирнов</td><td>Инженер</td><td>+7 (000) 000-00-02</td><td><span class="status" data-status="ACTIVE">В учёте</span></td><td><div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="related-dialog" data-title="Ценности сотрудника «Смирнов Илья»" data-template="person-2" aria-label="Ценности. Смирнов Илья"><i class="bi bi-list-ul" aria-hidden="true"></i><span>Ценности</span></button><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="edit-dialog" data-title="Редактировать ответственное лицо" data-submit="Сохранить" data-record="{&quot;firstName&quot;:&quot;Илья&quot;,&quot;lastName&quot;:&quot;Смирнов&quot;,&quot;position&quot;:&quot;Инженер&quot;,&quot;phone&quot;:&quot;+7 (000) 000-00-02&quot;}" aria-label="Редактировать. Смирнов Илья"><i class="bi bi-pencil" aria-hidden="true"></i><span>Редактировать</span></button><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="confirm-dialog" data-title="Удаление ответственного лица" data-submit="Удалить" data-prompt="Удалить ответственное лицо «Смирнов Илья»?" aria-label="Удалить. Смирнов Илья"><i class="bi bi-trash" aria-hidden="true"></i><span>Удалить</span></button></div></td></tr>
+            <tr><td>3</td><td>Мария</td><td>Петрова</td><td>Лаборант</td><td>—</td><td><span class="status" data-status="DELETED">Удалено</span></td><td><div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="related-dialog" data-title="Ценности сотрудника «Петрова Мария»" data-template="person-3" aria-label="Ценности. Петрова Мария" disabled><i class="bi bi-list-ul" aria-hidden="true"></i><span>Ценности</span></button><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="edit-dialog" data-title="Редактировать ответственное лицо" data-submit="Сохранить" data-record="{&quot;firstName&quot;:&quot;Мария&quot;,&quot;lastName&quot;:&quot;Петрова&quot;,&quot;position&quot;:&quot;Лаборант&quot;,&quot;phone&quot;:&quot;&quot;}" aria-label="Редактировать. Петрова Мария" disabled><i class="bi bi-pencil" aria-hidden="true"></i><span>Редактировать</span></button><button type="button" class="btn btn-outline-dark btn-sm" data-dialog="confirm-dialog" data-title="Удаление ответственного лица" data-submit="Удалить" data-prompt="Удалить ответственное лицо «Петрова Мария»?" aria-label="Удалить. Петрова Мария" disabled><i class="bi bi-trash" aria-hidden="true"></i><span>Удалить</span></button></div></td></tr>
+        </tbody>
+    </table>
+</div>
+    </main>
+</div>
+<dialog id="edit-dialog" aria-labelledby="edit-dialog-title">
+    <header class="dialog-header">
+        <h2 id="edit-dialog-title" data-dialog-title></h2>
+        <button type="button" class="btn btn-outline-dark btn-sm" aria-label="Закрыть окно" data-close><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
+    <form method="dialog" data-demo-form>
+        <div class="dialog-body">
+            <div>
+                <label for="field-firstName" class="form-label">Имя</label>
+                <input class="form-control" type="text" id="field-firstName" name="firstName" required maxlength="100" data-initial-focus>
+            </div>
+            <div>
+                <label for="field-lastName" class="form-label">Фамилия</label>
+                <input class="form-control" type="text" id="field-lastName" name="lastName" required maxlength="100">
+            </div>
+            <div>
+                <label for="field-position" class="form-label">Должность</label>
+                <input class="form-control" type="text" id="field-position" name="position" required maxlength="150">
+            </div>
+            <div>
+                <label for="field-phone" class="form-label">Телефон (необязательно)</label>
+                <input class="form-control" type="tel" id="field-phone" name="phone" maxlength="20">
+            </div>
+
+        </div>
+        <footer class="dialog-footer">
+            <button type="button" class="btn btn-outline-dark" data-close>Отмена</button>
+            <button type="submit" class="btn btn-dark">Сохранить</button>
+        </footer>
+    </form>
+</dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <header class="dialog-header">
+        <h2 id="confirm-dialog-title" data-dialog-title></h2>
+        <button type="button" class="btn btn-outline-dark btn-sm" aria-label="Закрыть окно" data-close><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
+    <form method="dialog" data-demo-form>
+        <div class="dialog-body"><p data-dialog-prompt></p></div>
+        <footer class="dialog-footer">
+            <button type="button" class="btn btn-outline-dark" data-close data-initial-focus>Отмена</button>
+            <button type="submit" class="btn btn-dark">Подтвердить</button>
+        </footer>
+    </form>
+</dialog>
+<dialog id="related-dialog" aria-labelledby="related-dialog-title" class="dialog-wide">
+    <header class="dialog-header">
+        <h2 id="related-dialog-title" data-dialog-title></h2>
+        <button type="button" class="btn btn-outline-dark btn-sm" aria-label="Закрыть окно" data-close><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
+    <div class="dialog-body" data-dialog-content></div>
+    <footer class="dialog-footer">
+        <button type="button" class="btn btn-outline-dark" data-close>Закрыть</button>
+    </footer>
+</dialog>
+<template id="person-1">
+<div class="table-responsive table-frame" role="region" aria-label="Материальные ценности" tabindex="0">
+    <table class="table">
+        <thead><tr><th scope="col">ID</th><th scope="col">Наименование</th><th scope="col">Категория</th><th scope="col">Стоимость</th><th scope="col">Статус</th></tr></thead>
+        <tbody>
+            <tr><td>101</td><td>Ноутбук</td><td>Оборудование</td><td><span class="money">68 000 ₽</span></td><td><span class="status" data-status="ACTIVE">На учёте</span></td></tr>
+            <tr><td>103</td><td>Монитор</td><td>Оборудование</td><td><span class="money">17 500 ₽</span></td><td><span class="status" data-status="ACTIVE">На учёте</span></td></tr>
+        </tbody>
+    </table>
+</div>
+</template>
+<template id="person-2">
+<div class="table-responsive table-frame" role="region" aria-label="Материальные ценности" tabindex="0">
+    <table class="table">
+        <thead><tr><th scope="col">ID</th><th scope="col">Наименование</th><th scope="col">Категория</th><th scope="col">Стоимость</th><th scope="col">Статус</th></tr></thead>
+        <tbody>
+            <tr><td>102</td><td>Проектор</td><td>Оборудование</td><td><span class="money">42 000 ₽</span></td><td><span class="status" data-status="ACTIVE">На учёте</span></td></tr>
+            <tr><td>104</td><td>Офисное кресло</td><td>Мебель</td><td><span class="money">6 500 ₽</span></td><td><span class="status" data-status="ACTIVE">На учёте</span></td></tr>
+        </tbody>
+    </table>
+</div>
+</template>
+</body>
+</html>
